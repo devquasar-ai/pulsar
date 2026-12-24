@@ -1,0 +1,24 @@
+Pulsar — Proprietary Preview License
+Copyright (c) 2026 DevQuasar AI. All rights reserved.
+
+This software and its accompanying documentation (the "Software") are made
+available to invited preview users for evaluation and testing only.
+
+You may:
+  - install and run the Software on your own machines;
+  - use it for your own work during the preview period.
+
+You may not:
+  - redistribute, sublicense, sell, or publish the Software or any part of it;
+  - share access to the Software or any build of it with third parties;
+  - remove or alter this notice or any other proprietary notice.
+
+The Software is provided "AS IS", without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability,
+fitness for a particular purpose and noninfringement. In no event shall the
+copyright holder be liable for any claim, damages or other liability arising
+from the use of the Software.
+
+Third-party open-source components included with the Software (for example
+npm dependencies under node_modules/) remain under their own licenses; see
+the respective package directories.
