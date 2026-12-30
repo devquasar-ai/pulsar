@@ -127,6 +127,26 @@ area and ask it directly — a question, or a task handoff — and the answer co
 back from the context that actually did the work. No copy-paste, no context
 pollution, no second agent re-reading the whole codebase.
 
+## Running inside Herdr
+
+Pulsar implements [Herdr](https://herdr.dev)'s agent-supported protocol, so
+inside a [Herdr](https://github.com/herdrdev/herdr) pane it reports its own
+state without any configuration:
+
+- **State** — `working` while the model or a tool is running (and during
+  retries), `blocked` while Pulsar waits on you (an approval prompt or a
+  question, with the prompt text as the message), `idle` when ready.
+- **Resume** — the live session id is reported with the state, so after a
+  Herdr server restart the pane restores the same session
+  (`pulsar --resume <id>`; the launcher name is taken from `PULSAR_LAUNCHER`
+  or `PULSAR_HERDR_COMMAND`).
+- **Release** — quitting Pulsar (Ctrl+C twice, `/exit`) releases the pane so
+  Herdr clears the agent name, state and resume command. Switching sessions
+  inside Pulsar (`/resume`) re-reports the new session instead.
+
+Outside Herdr nothing happens (the `HERDR_*` env vars are absent). Set
+`PULSAR_HERDR=0` to turn reporting off inside Herdr.
+
 ## Environment variables
 
 | Variable | What it does |
@@ -146,6 +166,9 @@ pollution, no second agent re-reading the whole codebase.
 | `PULSAR_LM_IDLE_TIMEOUT_MS` | Idle-stream watchdog timeout (default 120000 ms) |
 | `PULSAR_BROWSER_PATH` | Browser binary for the `screenshot` tool when Chrome/Chromium is not found automatically |
 | `PULSAR_DEBUG` | `1` restores debug logs on stderr in headless modes |
+| `PULSAR_HERDR` | `0` disables the Herdr integration inside a Herdr pane (auto-enabled when `HERDR_ENV=1`) |
+| `PULSAR_HERDR_COMMAND` | Command name Herdr runs to restore a session (default: `PULSAR_LAUNCHER`, else `pulsar`) |
+| `PULSAR_LAUNCHER` | Set by the installed launcher (`pulsar` / `pulsar-next`) — tells the session its own command name |
 
 Installer variables: `PULSAR_INSTALL_ROOT` (default `~/.local/share/pulsar`),
 `PULSAR_BIN_DIR`, `PULSAR_NO_ANIMATION=1` (static intro),
@@ -157,7 +180,7 @@ Installer variables: `PULSAR_INSTALL_ROOT` (default `~/.local/share/pulsar`),
 | Channel | Launcher | Version | Notes |
 |---|---|---|---|
 | `stable` | `pulsar` | v0.123.4 | Tested baseline |
-| `next` | `pulsar-next` | v0.126.4 | Adds resource-aware monitors, capacity gate, model routing |
+| `next` | `pulsar-next` | v0.126.5 | Adds resource-aware monitors, capacity gate, model routing, Herdr integration |
 
 Both channels share `~/.pulsar` (settings, sessions, checkpoints).
 
