@@ -71,7 +71,7 @@ USAGE
 # --- PLACEHOLDER COPY — refine the wording before wider sharing ----------
 # The intro is shown once during installation: a small rotating-pulsar
 # animation (skippable with any key) and, under it, the core values of
-# Pulsar: local-first, resource-aware, autonomous with control, connected
+# Pulsar: local-first, Herdr-ready, autonomous with control, connected
 # by design (every Pulsar is an MCP server — agents can talk to each other).
 # `--no-animation` / `--quick` prints it statically; `--no-intro` skips it.
 show_intro_plain() {
@@ -88,7 +88,7 @@ show_intro_plain() {
   Pulsar — a local-first agent harness for your terminal
 
   ● Local-first — your models, your compute, your data
-  ● Resource-aware — knows what the machine can do and never overloads it
+  ● Herdr-ready — reports its state and resumes its session in Herdr panes
   ● Autonomous, in control — plans and acts on its own; you stay in control of anything destructive
   ● Connected by design — every Pulsar is an MCP server — agents can talk to each other
   ● Any model — works with any OpenAI-compatible endpoint
@@ -176,7 +176,7 @@ function renderFrame(t) {
 const TAGLINE = `${C.bold}Pulsar${C.reset} ${C.dim}—${C.reset} a local-first agent harness for your terminal`;
 const VALUES = [
   [`${C.bold}Local-first${C.reset}`, 'your models, your compute, your data'],
-  [`${C.bold}Resource-aware${C.reset}`, 'knows what the machine can do and never overloads it'],
+  [`${C.bold}Herdr-ready${C.reset}`, 'reports its state and resumes its session in Herdr panes'],
   [`${C.bold}Autonomous, in control${C.reset}`, 'plans and acts on its own; you stay in control of anything destructive'],
   [`${C.bold}Connected by design${C.reset}`, 'every Pulsar is an MCP server — agents can talk to each other'],
   [`${C.bold}Any model${C.reset}`, 'works with any OpenAI-compatible endpoint']

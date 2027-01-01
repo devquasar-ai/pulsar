@@ -79,16 +79,32 @@ In the session, `/help` lists the commands (`/model`, `/endpoint`, `/resources`,
 `/rewind`, `/autonomy`, `/compact`, `/doctor`, …). See
 [QUICKSTART.md](QUICKSTART.md) for a guided tour.
 
+### Long tasks and the tool-round budget
+
+Each user turn gets a budget of tool rounds (one round = one model call that may
+run tools). The default is **40**. When it runs out, Pulsar stops the loop, makes
+one final call for a wrap-up report, and tells you what happened.
+
+- **Continue:** type `continue` to give the turn a fresh budget.
+- **Raise it:** set `maxToolCallIterations` in `~/.pulsar/settings.json` (user)
+  or `.pulsar/settings.json` (project), e.g. `{ "maxToolCallIterations": 120 }`.
+- **Unattended long tasks:** in `--safe-auto` / `--full-auto` (or `/away`),
+  Pulsar renews the budget automatically while todos are being completed, so a
+  long task can run across several legs without you typing anything.
+- **Per-turn hard cap:** `toolRoundHardCap` (default 400, `-1` = unlimited)
+  bounds all renewals combined; when it is reached the turn ends and reports.
+
+`/config` shows the effective `maxToolCallIterations` and `toolRoundHardCap`.
+
 ## What makes it different
 
 - **Local-first** — your endpoints, your models, your data. Small local models
   for light work, larger remote ones for the hard parts; nothing is forced to
   a cloud provider.
-- **Resource-aware** (experimental channel) — endpoints can declare capacity
-  and load monitors (LM Studio, vLLM, TGI, llama.cpp, Ollama, or any JSON /
-  command probe); a priority gate holds back background work and keeps the
-  terminal responsive; optional model routing sends simple requests to a small
-  local model and hard ones to a bigger model.
+- **Works inside Herdr** — inside a [Herdr](https://herdr.dev) pane Pulsar
+  reports its own state (working / idle / blocked), its live session and a
+  resume command, so Herdr can restore the session after a server restart;
+  quitting releases the pane.
 - **Autonomous with control** — unattended runs with a todo list the supervisor
   can follow, permission modes from ask-everything to full-auto, and every
   on-behalf-of decision documented.
@@ -179,8 +195,8 @@ Installer variables: `PULSAR_INSTALL_ROOT` (default `~/.local/share/pulsar`),
 
 | Channel | Launcher | Version | Notes |
 |---|---|---|---|
-| `stable` | `pulsar` | v0.123.4 | Tested baseline |
-| `next` | `pulsar-next` | v0.126.5 | Adds resource-aware monitors, capacity gate, model routing, Herdr integration |
+| `stable` | `pulsar` | v0.123.5 | Tested baseline |
+| `next` | `pulsar-next` | v0.123.5 | Experimental channel — new features first (Herdr integration, tool-message fix, classifier usage, tool-round budget UX) |
 
 Both channels share `~/.pulsar` (settings, sessions, checkpoints).
 

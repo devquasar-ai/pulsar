@@ -67,7 +67,7 @@ Inside a session: type a request, or `/help` for commands. Handy ones:
 
 - `/model` — switch model · `/endpoint` — switch endpoint
 - `/autonomy` — permission rung (ask / auto / safe-auto / full-auto); Shift+Tab steps it
-- `/resources` — endpoints, health, live load (experimental builds)
+- `/resources` — endpoints and health
 - `/rewind` — go back to an earlier message (restores files + conversation)
 - `/compact` — summarize the conversation to free context
 - `/cost`, `/config`, `/doctor` — session diagnostics
@@ -97,11 +97,11 @@ curl -fsSL https://raw.githubusercontent.com/devquasar-ai/pulsar/main/install.sh
 pulsar-next --version
 ```
 
-The experimental build adds resource-aware features on top of the stable one:
-endpoint capacity limits and load monitors (`monitor` in the endpoint
-settings), a priority queue that holds back background work, and optional
-model routing (`routing.classes` + a small router model). They are off until
-configured — see the README and the release notes.
+The experimental channel (`pulsar-next`) carries the newest preview of the
+mainline build — new features land there first (Herdr integration, the
+tool-message wire-shape fix, classifier usage accounting, the tool-round
+budget UX, `thinkingEffort` reasoning-effort control). It installs side by
+side with the stable `pulsar` and shares `~/.pulsar`.
 
 ## Troubleshooting
 
