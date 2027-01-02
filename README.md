@@ -243,7 +243,7 @@ Installer variables: `PULSAR_INSTALL_ROOT` (default `~/.local/share/pulsar`),
 | Channel | Launcher | Version | Notes |
 |---|---|---|---|
 | `stable` | `pulsar` | v0.127.2 | Tested baseline — adds resource-aware admission control (off by default), Herdr integration, tool-message fix, classifier usage, tool-round budget UX |
-| `next` | `pulsar-next` | v0.128.0 | Experimental channel — new features land here first: subagent routing (candidate choice per task class for subagent runs) + everything in stable |
+| `next` | `pulsar-next` | v0.128.1 | Experimental channel — new features land here first: subagent routing (candidate choice per task class for subagent runs) + everything in stable |
 
 Both channels share `~/.pulsar` (settings, sessions, checkpoints).
 
