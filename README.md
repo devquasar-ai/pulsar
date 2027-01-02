@@ -77,7 +77,8 @@ Useful flags:
 
 In the session, `/help` lists the commands (`/model`, `/endpoint`, `/resources`,
 `/resource-aware`, `/resource-analytics`, `/rewind`, `/autonomy`, `/compact`,
-`/doctor`, …). See
+`/doctor`, …); `/help <question>` asks a built-in Pulsar help worker about
+Pulsar's own settings/features and can configure it for you. See
 [QUICKSTART.md](QUICKSTART.md) for a guided tour.
 
 ### Long tasks and the tool-round budget
@@ -243,7 +244,7 @@ Installer variables: `PULSAR_INSTALL_ROOT` (default `~/.local/share/pulsar`),
 | Channel | Launcher | Version | Notes |
 |---|---|---|---|
 | `stable` | `pulsar` | v0.127.2 | Tested baseline — adds resource-aware admission control (off by default), Herdr integration, tool-message fix, classifier usage, tool-round budget UX |
-| `next` | `pulsar-next` | v0.128.2 | Experimental channel — new features land here first: subagent routing (candidate choice per task class for subagent runs) + everything in stable |
+| `next` | `pulsar-next` | v0.129.0 | Experimental channel — new features land here first: agentic `/help <question>` (Pulsar help worker that can configure Pulsar for you), subagent routing + model/resource visibility, `/model` resource labels + everything in stable |
 
 Both channels share `~/.pulsar` (settings, sessions, checkpoints).
 

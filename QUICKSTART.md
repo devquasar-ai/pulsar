@@ -65,7 +65,8 @@ pulsar --safe-auto      # unattended: works end-to-end, defers destructive comma
 
 Inside a session: type a request, or `/help` for commands. Handy ones:
 
-- `/model` — switch model · `/endpoint` — switch endpoint
+- `/help <question>` — ask Pulsar's help worker about Pulsar's settings/features (it can configure Pulsar for you)
+- `/model` — switch model (shows which endpoint serves each model) · `/endpoint` — switch endpoint
 - `/autonomy` — permission rung (ask / auto / safe-auto / full-auto); Shift+Tab steps it
 - `/resources` — endpoints and health
 - `/resource-aware [on|off]` — resource-aware admission control (own-load gate, background floor, observed KPI); `/resource-analytics` — session traffic report
