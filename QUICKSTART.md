@@ -68,6 +68,7 @@ Inside a session: type a request, or `/help` for commands. Handy ones:
 - `/model` — switch model · `/endpoint` — switch endpoint
 - `/autonomy` — permission rung (ask / auto / safe-auto / full-auto); Shift+Tab steps it
 - `/resources` — endpoints and health
+- `/resource-aware [on|off]` — resource-aware admission control (own-load gate, background floor, observed KPI); `/resource-analytics` — session traffic report
 - `/rewind` — go back to an earlier message (restores files + conversation)
 - `/compact` — summarize the conversation to free context
 - `/cost`, `/config`, `/doctor` — session diagnostics
@@ -98,17 +99,17 @@ pulsar-next --version
 ```
 
 The experimental channel (`pulsar-next`) carries the newest preview of the
-mainline build — new features land there first. Right now that is
-**resource-aware admission control** (off by default): with it on, Pulsar
-gates its own traffic per endpoint — a priority queue with one slot reserved
-for your turn, a background floor (`subagentFloor`, default 2) so subagent
-work is never starved, and a flood gate driven by its own observed TTFT /
-tokens-per-sec KPI. Turn it on with `"resourceAware": { "enabled": true }`
-in settings or `pulsar-next --resource-aware`; see `/resource-aware` and
-`/resource-analytics` in the session. The preview also carries the Herdr
-integration, the tool-message wire-shape fix, classifier usage accounting,
-the tool-round budget UX and `thinkingEffort` reasoning-effort control. It
-installs side by side with the stable `pulsar` and shares `~/.pulsar`.
+mainline build — new features land there first (right now it serves the same
+v0.127.2 build as stable). It installs side by side with the stable `pulsar`
+and shares `~/.pulsar`.
+
+**Resource-aware admission control** (off by default, in both channels): with
+it on, Pulsar gates its own traffic per endpoint — a priority queue with one
+slot reserved for your turn, a background floor (`subagentFloor`, default 2)
+so subagent work is never starved, and a flood gate driven by its own observed
+TTFT / tokens-per-sec KPI. Turn it on with `"resourceAware": { "enabled": true }`
+in settings or `pulsar --resource-aware`; see `/resource-aware` and
+`/resource-analytics` in the session.
 
 ## Troubleshooting
 

@@ -76,7 +76,8 @@ Useful flags:
 | `pulsar --help` | All options |
 
 In the session, `/help` lists the commands (`/model`, `/endpoint`, `/resources`,
-`/rewind`, `/autonomy`, `/compact`, `/doctor`, …). See
+`/resource-aware`, `/resource-analytics`, `/rewind`, `/autonomy`, `/compact`,
+`/doctor`, …). See
 [QUICKSTART.md](QUICKSTART.md) for a guided tour.
 
 ### Long tasks and the tool-round budget
@@ -95,6 +96,29 @@ one final call for a wrap-up report, and tells you what happened.
   bounds all renewals combined; when it is reached the turn ends and reports.
 
 `/config` shows the effective `maxToolCallIterations` and `toolRoundHardCap`.
+
+### Resource-aware admission control (off by default)
+
+By default Pulsar is greedy: every request goes to the endpoint immediately.
+With resource-aware on, Pulsar gates its OWN traffic per endpoint — it never
+tries to account for other clients and never polls the server:
+
+```json
+{ "resourceAware": { "enabled": true, "subagentFloor": 2, "maxInFlight": 3 } }
+```
+
+or launch with `pulsar --resource-aware`, or toggle in-session with
+`/resource-aware on|off`.
+
+- `maxInFlight` — own in-flight cap per endpoint (default `1 + subagentFloor`);
+  one slot is reserved for interactive/foreground work, which is served first.
+- `subagentFloor` — background/subagent requests always allowed in flight
+  (default **2**), even while the endpoint is flooded — subagent work is never
+  starved. Above the floor, background requests start only while the observed
+  KPI (TTFT and tokens/sec against the endpoint's own baseline) is healthy.
+- Compaction always runs immediately (it bypasses the gate).
+- `/resource-aware` shows the live state; `/resource-analytics` shows the
+  session's own-traffic report (requests, queue waits, TTFT, tokens/sec).
 
 ## What makes it different
 
@@ -195,8 +219,8 @@ Installer variables: `PULSAR_INSTALL_ROOT` (default `~/.local/share/pulsar`),
 
 | Channel | Launcher | Version | Notes |
 |---|---|---|---|
-| `stable` | `pulsar` | v0.123.5 | Tested baseline |
-| `next` | `pulsar-next` | v0.127.2 | Experimental channel — new features first: resource-aware admission control (own-load gate, background floor, observed TTFT/tokens-per-sec KPI), Herdr integration, tool-message fix, classifier usage, tool-round budget UX |
+| `stable` | `pulsar` | v0.127.2 | Tested baseline — adds resource-aware admission control (off by default), Herdr integration, tool-message fix, classifier usage, tool-round budget UX |
+| `next` | `pulsar-next` | v0.127.2 | Experimental channel — new features land here first (same v0.127.2 build as stable right now) |
 
 Both channels share `~/.pulsar` (settings, sessions, checkpoints).
 
