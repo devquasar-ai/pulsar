@@ -120,6 +120,29 @@ or launch with `pulsar --resource-aware`, or toggle in-session with
 - `/resource-aware` shows the live state; `/resource-analytics` shows the
   session's own-traffic report (requests, queue waits, TTFT, tokens/sec).
 
+### Subagent routing (off by default)
+
+Subagents (`task` calls) can be routed to candidate models per task class —
+the main conversation and the helpers always stay on the session model:
+
+```json
+{ "subagentRouting": {
+    "enabled": true,
+    "classes": {
+      "light": ["mac/qwen/qwen3.8-27b", "qwen4/qwen4-35b-a3b"],
+      "code":  ["qwen4/qwen4-35b-a3b", "spark/dsv41-flash"]
+    },
+    "defaultClass": "code"
+} }
+```
+
+The model declares the class on the task call (`class: "light"`); without one
+`defaultClass` applies; with neither nothing is routed. A candidate is skipped
+when its endpoint is disabled, down or does not serve the model — or, with
+resource-aware on, when the endpoint is congested. The choice is sticky for
+the child's run; when no candidate is available the child falls back to the
+session model.
+
 ## What makes it different
 
 - **Local-first** — your endpoints, your models, your data. Small local models
@@ -220,7 +243,7 @@ Installer variables: `PULSAR_INSTALL_ROOT` (default `~/.local/share/pulsar`),
 | Channel | Launcher | Version | Notes |
 |---|---|---|---|
 | `stable` | `pulsar` | v0.127.2 | Tested baseline — adds resource-aware admission control (off by default), Herdr integration, tool-message fix, classifier usage, tool-round budget UX |
-| `next` | `pulsar-next` | v0.127.2 | Experimental channel — new features land here first (same v0.127.2 build as stable right now) |
+| `next` | `pulsar-next` | v0.128.0 | Experimental channel — new features land here first: subagent routing (candidate choice per task class for subagent runs) + everything in stable |
 
 Both channels share `~/.pulsar` (settings, sessions, checkpoints).
 

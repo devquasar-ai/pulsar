@@ -99,9 +99,16 @@ pulsar-next --version
 ```
 
 The experimental channel (`pulsar-next`) carries the newest preview of the
-mainline build — new features land there first (right now it serves the same
-v0.127.2 build as stable). It installs side by side with the stable `pulsar`
-and shares `~/.pulsar`.
+mainline build — new features land there first (right now it carries v0.128.0,
+the subagent router). It installs side by side with the stable `pulsar` and
+shares `~/.pulsar`.
+
+**Subagent routing** (v0.128.0 preview, off by default): route subagent
+(`task`) runs to candidate models per task class — configure
+`subagentRouting.classes` in settings (e.g. `light: ["mac/qwen/qwen3.8-27b"]`)
+and pass `class: "light"` on the task call; the router picks the first
+available candidate (skipping disabled/down/misconfigured or, with
+resource-aware on, congested endpoints). See the README.
 
 **Resource-aware admission control** (off by default, in both channels): with
 it on, Pulsar gates its own traffic per endpoint — a priority queue with one
