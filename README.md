@@ -196,7 +196,7 @@ Installer variables: `PULSAR_INSTALL_ROOT` (default `~/.local/share/pulsar`),
 | Channel | Launcher | Version | Notes |
 |---|---|---|---|
 | `stable` | `pulsar` | v0.123.5 | Tested baseline |
-| `next` | `pulsar-next` | v0.123.5 | Experimental channel — new features first (Herdr integration, tool-message fix, classifier usage, tool-round budget UX) |
+| `next` | `pulsar-next` | v0.127.0 | Experimental channel — new features first: resource-aware admission control (own-load gate, background floor, observed TTFT/tokens-per-sec KPI), Herdr integration, tool-message fix, classifier usage, tool-round budget UX |
 
 Both channels share `~/.pulsar` (settings, sessions, checkpoints).
 

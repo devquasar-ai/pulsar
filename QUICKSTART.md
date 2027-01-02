@@ -98,10 +98,17 @@ pulsar-next --version
 ```
 
 The experimental channel (`pulsar-next`) carries the newest preview of the
-mainline build — new features land there first (Herdr integration, the
-tool-message wire-shape fix, classifier usage accounting, the tool-round
-budget UX, `thinkingEffort` reasoning-effort control). It installs side by
-side with the stable `pulsar` and shares `~/.pulsar`.
+mainline build — new features land there first. Right now that is
+**resource-aware admission control** (off by default): with it on, Pulsar
+gates its own traffic per endpoint — a priority queue with one slot reserved
+for your turn, a background floor (`subagentFloor`, default 2) so subagent
+work is never starved, and a flood gate driven by its own observed TTFT /
+tokens-per-sec KPI. Turn it on with `"resourceAware": { "enabled": true }`
+in settings or `pulsar-next --resource-aware`; see `/resource-aware` and
+`/resource-analytics` in the session. The preview also carries the Herdr
+integration, the tool-message wire-shape fix, classifier usage accounting,
+the tool-round budget UX and `thinkingEffort` reasoning-effort control. It
+installs side by side with the stable `pulsar` and shares `~/.pulsar`.
 
 ## Troubleshooting
 
